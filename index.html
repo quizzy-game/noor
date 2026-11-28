@@ -46,7 +46,7 @@ h2.sec{font-size:15px;margin:4px 4px 10px;color:#3d5b4d;font-weight:600}
 .compass .tick span{position:absolute;left:50%;transform:translateX(-50%)}
 .needle{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:50% 50%}
 .arrow{position:absolute;left:-16px;top:-96px;width:32px;height:96px}
-.kaaba{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:20px}
+.kaaba{position:absolute;left:50%;top:-108px;transform:translateX(-50%);font-size:18px}
 .qdeg{font-size:15px;color:#3d5b4d;margin-top:14px;text-align:center;line-height:1.8}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#0e5c3f;color:#fff;border:0;
   border-radius:14px;padding:13px 20px;font-size:15px;font-family:inherit;cursor:pointer;width:100%;margin-top:12px}
@@ -306,7 +306,7 @@ function setView(v){
   ['prayer','qibla','azkar'].forEach(function(x){ $('v-'+x).classList.toggle('hide', x!==v) });
   Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){ b.classList.toggle('on', b.getAttribute('data-v')===v) });
   window.scrollTo(0,0);
-  if(v==='qibla' && S.bearing==null && S.coords){ S.bearing=bearingTo(S.coords.lat,S.coords.lng); paintCompass(); }
+  if(v==='qibla'){ if(S.bearing==null && S.coords){ S.bearing=bearingTo(S.coords.lat,S.coords.lng) } paintCompass(); }
 }
 
 document.addEventListener('click',function(e){
