@@ -69,6 +69,15 @@ nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);back
 nav button{flex:1;border:0;background:transparent;font-family:inherit;font-size:11.5px;color:#7c938a;display:grid;gap:3px;place-items:center;cursor:pointer;padding:4px}
 nav button .i{font-size:20px;line-height:1}
 nav button.on{color:#0e5c3f;font-weight:700}
+.story{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(16,54,38,.06)}
+.story h3{margin:0 0 8px;font-size:17px;color:#0e5c3f}
+.story p{margin:0;font-size:15.5px;line-height:2;color:#24382e;text-align:justify}
+.story .ln{display:block;margin-top:10px;font-size:12.5px;color:#8aa79a}
+.chan{display:flex;align-items:center;gap:12px;background:linear-gradient(150deg,#0e5c3f,#128a5e);color:#fff;
+  border-radius:18px;padding:16px;text-decoration:none;margin-bottom:14px;box-shadow:0 4px 14px rgba(14,92,63,.18)}
+.chan .ic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:22px}
+.chan b{display:block;font-size:16px}
+.chan small{opacity:.85;font-size:12.5px}
 .foot{text-align:center;font-size:11.5px;color:#9ab3a8;padding:6px 0 14px}
 .hide{display:none!important}
 </style>
@@ -126,6 +135,20 @@ nav button.on{color:#0e5c3f;font-weight:700}
     <div id="azList"></div>
     <button class="btn ghost" id="azReset">ابدأ الأذكار من جديد</button>
   </section>
+  <section id="v-stories" class="hide">
+    <a class="chan" href="https://www.youtube.com/@QuizzyEnglish1-2" target="_blank" rel="noopener">
+      <span class="ic">▶</span>
+      <span><b>قناة Quizzy English</b><small>فيديوهات إنجليزي للأطفال — اشترك من هنا</small></span>
+    </a>
+    <h2 class="sec">قصص الأنبياء والرسل</h2>
+    <div class="story"><h3>آدم عليه السلام</h3><p>خلق الله آدم بيده من طين، ونفخ فيه من روحه، وأمر الملائكة أن تسجد له سجود تكريم، فسجدوا جميعًا إلا إبليس، أبى واستكبر وقال: أنا أشرف منه، خلقتني من نار وخلقته من طين. فأمره الله أن يخرج من الجنة. وأسكن الله آدم وزوجه حواء الجنة، وأباح لهما كل شيء إلا شجرة واحدة، لكن الشيطان وسوس لهما حتى أكلا منها، فبدت لهما سوآتهما، وندما ندماً شديدًا وقالا: ربنا ظلمنا أنفسنا وإن لم تغفر لنا وترحمنا لنكونن من الخاسرين. فتاب الله عليهما واجتباه وهداه، وأنزلهم إلى الأرض ليُعمروها ويعبدوا الله وحده.</p><span class="ln">آدم عليه السلام · أبو البشر</span></div>
+    <div class="story"><h3>نوح عليه السلام</h3><p>دعا نوح قومه إلى عبادة الله وحده تسعمائة وخمسين سنة، يدعوهم ليلاً ونهارًا، سرًّا وعلانية، فما آمن معه إلا قليل. سخروا منه واتهموه بالضلال، فحين أيقن أنهم لن يؤمنوا دعا ربه: رب لا تذر على الأرض من الكافرين ديارًا. فأمره الله أن يصنع الفلك، ويسخر منه قومه كلما مرّوا عليه، حتى جاء أمر الله وتنور التنور. فأدخل المؤمنين ومن الطير والبهائم زوجين اثنين، وأغرق الله الكافرين، وكان ابنه من الغرقى لأنه أبى أن يركب مع أبيه وظن أن الجبل يعصمه. ثم استوت السفينة على الجودي، وسأل نوح ربه عن ابنه فقال: إنه ليس من أهلك.</p><span class="ln">نوح عليه السلام · أبو الأنبياء بعد آدم</span></div>
+    <div class="story"><h3>إبراهيم عليه السلام</h3><p>نشأ إبراهيم في قوم يعبدون الأصنام والنجوم، فتفكر وهداه الله، حتى كسر الأصنام يوم غياب قومه، ووضع الفأس في يد كبيرها ليُحاججهم: اسألوهم إن كانوا ينطقون. فأرادوا إحراقه، فقالوا: حرقوه وانصروا آلهتكم، فكانت النار بردًا وسلامًا عليه بأمر الله. ثم هاجر في سبيل الله، ورزقه الله إسماعيل وإسحاق على الكبر، وأمره أن يترك إسماعيل وزوجه بمكة واديًا غير ذي زرع، فنبع زمزم، وبنى مع إسماعيل الكعبة، وأراه الله أضحيته في إسماعيل ففداه بكبش.</p><span class="ln">إبراهيم عليه السلام · خليل الرحمن</span></div>
+    <div class="story"><h3>يوسف عليه السلام</h3><p>رأى يوسف في المنام أحد عشر كوكبًا والشمس والقمر ساجدة له، فقال له أبوه يعقوب: لا تقصص رؤياك على إخوتك فيكيدوا لك كيدًا. حسدوه فألقوه في الجب، فالتقطته سيارة وبيع بمصر، وابتُلي بفتنة امرأة العزيز فآثر السجن وقال: رب السجن أحب إليَّ. فلبث في السجن بضع سنين، ثم فسّر رؤيا الملك في سبع سنين من الشدة، فأخرجه الله منه وجعله على خزائن الأرض. ثم جاءه إخوته فأكرمهم وقال: لا تثريب عليكم اليوم، وجمع الله بينه وبين أبيه وأهله، وتحققت رؤياه.</p><span class="ln">يوسف عليه السلام · الصديق</span></div>
+    <div class="story"><h3>موسى عليه السلام</h3><p>وُلد موسى في زمن فرعون الذي يقتل أبناء بني إسرائيل، فأوحى الله لأمه أن تضعيه في اليم، فردّه إليها لتقرّ عينها. وحين كبر خرج من مصر خائفًا بعد أن وكز رجلاً فمات، ووصل إلى مدين فسقى للفتاتين وتزوج ابنة الشيخ الكبير. وفي طريق عودته ناداه الله في الوادي المقدس طوى: إني أنا الله لا إله إلا أنا فاعبدني. وأرسله إلى فرعون بآية العصا واليد البيضاء، فأبى واستكبر وجمع السحرة، فأُلقوا سجودًا حين رأوا الحق. ثم أمر الله موسى أن يسري بعباده، فاتبعهم فرعون، فانفلق البحر، فنجا موسى وقومه وغرق فرعون وجنوده.</p><span class="ln">موسى عليه السلام · كليم الله</span></div>
+    <div class="story"><h3>عيسى عليه السلام</h3><p>اصطفى الله مريم ابنة عمران، فحملت بعيسى بكلمة من الله، وانتبذت به مكانًا قصيًا، فلما جاءها المخاض واجهت وحدتها فأوحى الله إليها أن تهزّ النخلة لتساقط رطبًا، وتشرب وتقرّ عينًا. ورجعت بقومها تحمله، فلما لاموها أشارت إليه، فتكلم في المهد: إني عبد الله آتاني الكتاب وجعلني نبيًا. وأيّده الله بالمعجزات: إحياء الموتى بإذنه، وشفاء الأكمه والأبرص، فكفر به قومه وأرادوا قتله، فرفعه الله إليه، وسينزل في آخر الزمان.</p><span class="ln">عيسى عليه السلام · كلمة الله</span></div>
+    <div class="story"><h3>محمد ﷺ</h3><p>وُلد النبي ﷺ يتيمًا في مكة، وكفله جده ثم عمه أبو طالب، واشتهر بين قومه بالصادق الأمين. فلما بلغ أربعين سنة نزل عليه الوحي في غار حراء: اقرأ باسم ربك الذي خلق. فدعا قومه إلى الله وحده عشر سنوات، فآمن به من آمن، وأوذوا حتى أُذن لهم بالهجرة إلى المدينة، فبنى مجتمعًا قائمًا على العدل والتقوى. ثم فتح الله عليه مكة فرجع إليها ووجهه لا يقول إلا: اذهبوا فأنتم الطلقاء. وعاش يرعى أمته حتى توفاه الله، وقد تركها على المحجة البيضاء.</p><span class="ln">محمد ﷺ · خاتم الأنبياء والمرسلين</span></div>
+  </section>
   <div class="foot">نور · يعمل بدون إنترنت بعد أول فتح</div>
 </main>
 
@@ -133,6 +156,7 @@ nav button.on{color:#0e5c3f;font-weight:700}
   <button data-v="prayer" class="on"><span class="i">🕌</span>الصلاة</button>
   <button data-v="qibla"><span class="i">🧭</span>القبلة</button>
   <button data-v="azkar"><span class="i">📿</span>الأذكار</button>
+  <button data-v="stories"><span class="i">📖</span>قصص</button>
 </nav>
 
 <script>
@@ -303,7 +327,7 @@ function bumpAzkar(i){
 
 function setView(v){
   S.view=v;
-  ['prayer','qibla','azkar'].forEach(function(x){ $('v-'+x).classList.toggle('hide', x!==v) });
+  ['prayer','qibla','azkar','stories'].forEach(function(x){ $('v-'+x).classList.toggle('hide', x!==v) });
   Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){ b.classList.toggle('on', b.getAttribute('data-v')===v) });
   window.scrollTo(0,0);
   if(v==='qibla'){ if(S.bearing==null && S.coords){ S.bearing=bearingTo(S.coords.lat,S.coords.lng) } paintCompass(); }
