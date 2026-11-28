@@ -1,0 +1,33 @@
+{
+ "name": "نور — مواقيت الصلاة والأذكار",
+ "short_name": "نور",
+ "description": "مواقيت الصلاة، اتجاه القبلة، وأذكار الصباح والمساء — بدون إنترنت بعد أول فتح.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#f3f9f5",
+ "theme_color": "#0e5c3f",
+ "orientation": "portrait",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
