@@ -8,6 +8,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نور">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -74,6 +78,11 @@ nav button.on{color:#0e5c3f;font-weight:700}
 .story p{margin:0;font-size:15.5px;line-height:2;color:#24382e;text-align:justify}
 .story .ln{display:block;margin-top:10px;font-size:12.5px;color:#8aa79a}
 .scount{font-size:13px;color:#8aa79a;margin:-4px 0 12px}
+#inst{display:none;align-items:center;gap:8px;background:#fff;border:1px solid #cfe6da;border-radius:16px;padding:10px 12px;margin:0 0 12px;box-shadow:0 2px 10px rgba(16,54,38,.06)}
+#inst.on{display:flex}
+#inst .t{flex:1;font-size:13px;color:#24382e;line-height:1.7}
+#inst button{border:0;border-radius:12px;padding:9px 14px;background:#0e5c3f;color:#fff;font-family:inherit;font-size:14px;font-weight:700;white-space:nowrap}
+#inst .x{background:transparent;color:#8aa79a;font-size:18px;font-weight:400;padding:2px 4px}
 .sbox{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid #d8e8df;background:#fff;font-family:inherit;font-size:15px;color:#24382e;margin-bottom:12px;outline:none}
 .sbox:focus{border-color:#0e5c3f}
 .chan{display:flex;align-items:center;gap:12px;background:linear-gradient(150deg,#0e5c3f,#128a5e);color:#fff;
@@ -96,6 +105,11 @@ nav button.on{color:#0e5c3f;font-weight:700}
 </header>
 
 <main>
+  <div id="inst">
+    <div class="t" id="instTxt">ثبّت نور على شاشتك عشان يفتح كتطبيق زي أي تطبيق تاني.</div>
+    <button id="instGo">تثبيت</button>
+    <button class="x" id="instX" aria-label="إغلاق">×</button>
+  </div>
   <section id="v-prayer">
     <div class="card next">
       <p class="lbl">الصلاة القادمة</p>
@@ -389,7 +403,44 @@ setInterval(function(){
 },1000);
 setInterval(function(){ if(S.view==='prayer' && S.times){ renderList(); } },60000);
 paintAzkar();
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}) }
+/* --- PWA install --- */
+(function(){
+  var box=document.getElementById('inst'), btn=document.getElementById('instGo'), txt=document.getElementById('instTxt'), x=document.getElementById('instX');
+  var deferred=null;
+  function hide(){ if(box) box.classList.remove('on'); }
+  function save(){ try{ localStorage.setItem('noor.inst','1'); }catch(e){} }
+  function show(){
+    if(!box) return;
+    try{ if(localStorage.getItem('noor.inst')==='1') return; }catch(e){}
+    if(window.matchMedia('(display-mode: standalone)').matches) return;
+    box.classList.add('on');
+    if(!deferred){
+      var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
+      txt.textContent = ios
+        ? 'من زر المشاركة في سفاري اختار «إضافة إلى الشاشة الرئيسية» — كده نور يبقى تطبيق.'
+        : 'من قائمة كروم (⋮) فوق اختار «تثبيت التطبيق» — كده نور يبقى تطبيق زي اللعبة.';
+      btn.textContent='تمام';
+    }
+  }
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; show(); });
+  window.addEventListener('appinstalled',function(){ save(); hide(); });
+  if(btn) btn.addEventListener('click',function(){
+    if(deferred && deferred.prompt){
+      deferred.prompt();
+      deferred.userChoice.then(function(c){ if(c&&c.outcome==='accepted') save(); deferred=null; hide(); }).catch(function(){ deferred=null; hide(); });
+    } else { hide(); }
+  });
+  if(x) x.addEventListener('click',function(){ save(); hide(); });
+  setTimeout(show,1200);
+})();
+
+if('serviceWorker' in navigator){
+  var t0=Date.now();
+  navigator.serviceWorker.register('sw.js').then(function(r){ try{ r.update(); }catch(e){} }).catch(function(){});
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(!window.__rl && (Date.now()-t0)<8000){ window.__rl=1; location.reload(); }
+  });
+}
 </script>
 <script>
 (function(){
