@@ -83,6 +83,18 @@ nav button.on{color:#0e5c3f;font-weight:700}
 #inst .t{flex:1;font-size:13px;color:#24382e;line-height:1.7}
 #inst button{border:0;border-radius:12px;padding:9px 14px;background:#0e5c3f;color:#fff;font-family:inherit;font-size:14px;font-weight:700;white-space:nowrap}
 #inst .x{background:transparent;color:#8aa79a;font-size:18px;font-weight:400;padding:2px 4px}
+.dhikr{text-align:center;font-size:20px;font-weight:700;color:#12261c;margin:8px 0 0}
+.tsring{width:210px;height:210px;border-radius:50%;margin:14px auto;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 42%,#ffffff,#e9f6ef);border:2px solid #cfe6da;cursor:pointer;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform .08s ease}
+.tsring:active{transform:scale(.96);background:radial-gradient(circle at 50% 42%,#ffffff,#dff1e7)}
+.tsring b{display:block;font-size:58px;font-weight:700;color:#0e5c3f;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.tsring small{display:block;text-align:center;font-size:13px;color:#7c938a;margin-top:6px}
+.tsrow{display:flex;gap:10px}
+.tsrow .btn{flex:1}
+.tsmeta{text-align:center;font-size:12.5px;color:#7c938a;margin-top:12px;line-height:1.9}
+.tsdone{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
 .sbox{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid #d8e8df;background:#fff;font-family:inherit;font-size:15px;color:#24382e;margin-bottom:12px;outline:none}
 .sbox:focus{border-color:#0e5c3f}
 .chan{display:flex;align-items:center;gap:12px;background:linear-gradient(150deg,#0e5c3f,#128a5e);color:#fff;
@@ -157,6 +169,11 @@ nav button.on{color:#0e5c3f;font-weight:700}
       <span class="ic">▶</span>
       <span><b>قناة Quizzy English</b><small>فيديوهات إنجليزي للأطفال — اشترك من هنا</small></span>
     </a>
+    <div class="tabs" id="stTabs">
+      <button id="stP" class="on">قصص الأنبياء</button>
+      <button id="stS">سيرة النبي ﷺ</button>
+    </div>
+    <div id="pList">
     <h2 class="sec">قصص الأنبياء والرسل</h2>
     <div class="scount">٢٣ قصة · اقرأ قصة كل يوم</div>
     <input class="sbox" id="stSearch" type="search" placeholder="ابحث باسم النبي…" autocomplete="off">
@@ -183,6 +200,33 @@ nav button.on{color:#0e5c3f;font-weight:700}
     <div class="story"><h3>إلياس عليه السلام</h3><p>أرسل الله إلياس إلى قومه الذين تركوا عبادة الله وعبدوا صنمًا اسمه بعل، فقال لهم: ألا تتقون؟ أتدعون بعلًا وتذرون أحسن الخالقين، الله ربكم ورب آبائكم الأولين. فكذّبوه وأصروا على شركهم، فأنجى الله إلياس والذين آمنوا معه، وترك الباقين في عذابهم. وقد أثنى الله عليه في كتابه فقال: سلام على إل ياسين، إنا كذلك نجزي المحسنين، إنه من عبادنا المؤمنين.</p><span class="ln">إلياس عليه السلام · داعي قومه إلى التوحيد</span></div>
     <div class="story"><h3>عيسى عليه السلام</h3><p>اصطفى الله مريم ابنة عمران، فحملت بعيسى بكلمة من الله، وانتبذت به مكانًا قصيًا، فلما جاءها المخاض واجهت وحدتها فأوحى الله إليها أن تهزّ النخلة لتساقط رطبًا، وتشرب وتقرّ عينًا. ورجعت بقومها تحمله، فلما لاموها أشارت إليه، فتكلم في المهد: إني عبد الله آتاني الكتاب وجعلني نبيًا. وأيّده الله بالمعجزات: إحياء الموتى بإذنه، وشفاء الأكمه والأبرص، فكفر به قومه وأرادوا قتله، فرفعه الله إليه، وسينزل في آخر الزمان.</p><span class="ln">عيسى عليه السلام · كلمة الله</span></div>
     <div class="story"><h3>محمد ﷺ</h3><p>وُلد النبي ﷺ يتيمًا في مكة، وكفله جده ثم عمه أبو طالب، واشتهر بين قومه بالصادق الأمين. فلما بلغ أربعين سنة نزل عليه الوحي في غار حراء: اقرأ باسم ربك الذي خلق. فدعا قومه إلى الله وحده عشر سنوات، فآمن به من آمن، وأوذوا حتى أُذن لهم بالهجرة إلى المدينة، فبنى مجتمعًا قائمًا على العدل والتقوى. ثم فتح الله عليه مكة فرجع إليها ووجهه لا يقول إلا: اذهبوا فأنتم الطلقاء. وعاش يرعى أمته حتى توفاه الله، وقد تركها على المحجة البيضاء.</p><span class="ln">محمد ﷺ · خاتم الأنبياء والمرسلين</span></div>
+    </div>
+    <div id="sList" class="hide">
+      <h2 class="sec">سيرة النبي ﷺ</h2>
+      <div class="scount">٨ فصول · من المولد لفتح مكة</div>
+      <div class="story"><h3>المولد والنشأة</h3><p>وُلد النبي ﷺ في مكة عام الفيل، يتيم الأب، وأرضعته حليمة السعدية في بني سعد، ثم رجع إلى أمه آمنة التي توفيت وعمره ست سنوات، فكفله جده عبد المطلب ثم عمه أبو طالب. نشأ في بني هاشم، ورعى الغنم، وخرج مع عمه في التجارة إلى الشام. واشتهر بين قومه بالصادق الأمين حتى لقّبوه بذلك قبل النبوة. وشارك في بناء الكعبة فوضع الحجر الأسود بيده حين اختصمت قريش، وتزوج خديجة بنت خويلد وعمره خمس وعشرون سنة.</p><span class="ln">السيرة · ١ · المولد والنشأة</span></div>
+      <div class="story"><h3>الوحي وبدء الدعوة</h3><p>كان النبي ﷺ يخلو بغار حراء يتعبّد، حتى جاءه الحق وهو ابن أربعين سنة: نزل جبريل فقال: اقرأ، فقال: ما أنا بقارئ، فضمّه ثلاث مرات ثم قال: اقرأ باسم ربك الذي خلق. رجع إلى خديجة يرجف فؤاده فقالت: والله لا يخزيك الله أبدًا، إنك لتصل الرحم وتحمل الكلّ. ثم فتر الوحي حينًا، ثم نزل: يا أيها المدثر قم فأنذر. فبدأ يدعو إلى الله، وأول من آمن به خديجة وأبو بكر وعلي وزيد بن حارثة.</p><span class="ln">السيرة · ٢ · الوحي وبدء الدعوة</span></div>
+      <div class="story"><h3>الدعوة في مكة والصبر على الأذى</h3><p>دعا النبي ﷺ ثلاث سنين سرًّا، ثم أُمر بالجهر: فاصدع بما تؤمر. فبدأ أذى قريش: سخروا منه، واتهموه بالسحر والشعر، وعذّبوا المستضعفين كبلال وعمار وخباب، وحاصروا بني هاشم في الشعب ثلاث سنين. وخرج إلى الطائف يدعو أهلها فآذوه حتى دَمِيَت قدماه، فقال: اللهم اهدِ قومي فإنهم لا يعلمون. وكان يصبر ويقول: إنما أنا رحمة مهداة.</p><span class="ln">السيرة · ٣ · الدعوة والصبر</span></div>
+      <div class="story"><h3>الإسراء والمعراج</h3><p>في ليلة من الليالي أُسري بالنبي ﷺ من المسجد الحرام إلى المسجد الأقصى، ثم عُرج به إلى السماء، فرأى من آيات ربه ما رأى، وفُرضت عليه الصلوات الخمس. ولما رجع وأخبر قريشًا كذّبوه، فصدّقه أبو بكر فسُمّي الصدّيق. وكانت هذه الليلة تثبيتًا له بعد سنوات الشدة، وفرضًا للصلاة التي هي عماد الدين.</p><span class="ln">السيرة · ٤ · الإسراء والمعراج</span></div>
+      <div class="story"><h3>الهجرة إلى المدينة</h3><p>بعد أن اشتد الأذى أذن الله له بالهجرة، فبايع الأنصار في العقبتين، وخرج مع أبي بكر الصديق واختبأ في غار ثور ثلاث ليالٍ حتى وقف المشركون على بابه. ثم سارا إلى المدينة، فأشرقت أول دولة إسلامية: بنى المسجد النبوي، وآخى بين المهاجرين والأنصار، وكتب وثيقة تنظّم العلاقة بين المسلمين وغيرهم، فأصبحت المدينة مجتمعًا يقوم على العدل والأخوّة.</p><span class="ln">السيرة · ٥ · الهجرة</span></div>
+      <div class="story"><h3>بدر وأحد والخندق</h3><p>في رمضان من السنة الثانية خرج المسلمون للقاء قريش في بدر، وكانوا ثلاثمائة وبضعة عشر رجلاً، فانتصر الله لهم انتصارًا عظيمًا. ثم في أُحد خالف الرماة أمر النبي ﷺ فانقلب الأمر، وشُجّ رأسه وكُسرت رباعيته، فقال: اللهم اغفر لقومي فإنهم لا يعلمون. ثم حاصرت الأحزاب المدينة في الخندق، فحفره المسلمون، وردّ الله الأحزاب بريح وجنود لم تُر، وكفى الله المؤمنين القتال.</p><span class="ln">السيرة · ٦ · بدر وأحد والخندق</span></div>
+      <div class="story"><h3>صلح الحديبية</h3><p>في السنة السادسة خرج النبي ﷺ معتمرًا في ألف وأربعمائة، فصدّتهم قريش بالحديبية، فجرت بيعة الرضوان تحت الشجرة. ثم جرى الصلح على شروط ظاهرها قاسٍ: يرجع المسلمون هذا العام ويعودون العام القادم. فحزن بعضهم، لكن الله سمّاه فتحًا مبينًا، فدخل الناس في دين الله أفواجًا، واعتمر المسلمون في العام التالي، ولم يلبث أن نقضت قريش العهد.</p><span class="ln">السيرة · ٧ · صلح الحديبية</span></div>
+      <div class="story"><h3>فتح مكة</h3><p>لما نقضت قريش العهد سار النبي ﷺ إلى مكة في عشرة آلاف، فدخلها دون قتال يُذكر، ووقف عند الكعبة فقال لأهل مكة: اذهبوا فأنتم الطلقاء. وطهّر البيت من الأصنام وهو يقول: جاء الحق وزهق الباطل، وأمر بلالاً فأذّن على الكعبة. وكان فتحًا عظيمًا دخل الناس بعده في دين الله أفواجًا، وعاشت مكة في أمن وأمان.</p><span class="ln">السيرة · ٨ · فتح مكة</span></div>
+    </div>
+  </section>
+  <section id="v-tasbeeh" class="hide">
+    <div class="card">
+      <h2 class="sec">السبحة</h2>
+      <p class="dhikr" id="tsDhikr">سبحان الله</p>
+      <div class="tsring" id="tsTap" role="button" tabindex="0">
+        <div><b id="tsCount">0</b><small id="tsTarget">من ٣٣</small></div>
+      </div>
+      <div class="tsrow">
+        <button class="btn ghost" id="tsNext">الذكر التالي</button>
+        <button class="btn ghost" id="tsReset">تصفير</button>
+      </div>
+      <div class="tsmeta" id="tsMeta">—</div>
+    </div>
   </section>
   <div class="foot">نور · يعمل بدون إنترنت بعد أول فتح</div>
 </main>
@@ -190,8 +234,9 @@ nav button.on{color:#0e5c3f;font-weight:700}
 <nav>
   <button data-v="prayer" class="on"><span class="i">🕌</span>الصلاة</button>
   <button data-v="qibla"><span class="i">🧭</span>القبلة</button>
-  <button data-v="azkar"><span class="i">📿</span>الأذكار</button>
+  <button data-v="azkar"><span class="i">🤲</span>الأذكار</button>
   <button data-v="stories"><span class="i">📖</span>قصص</button>
+  <button data-v="tasbeeh"><span class="i">📿</span>سبحة</button>
 </nav>
 
 <script>
@@ -362,7 +407,7 @@ function bumpAzkar(i){
 
 function setView(v){
   S.view=v;
-  ['prayer','qibla','azkar','stories'].forEach(function(x){ $('v-'+x).classList.toggle('hide', x!==v) });
+  ['prayer','qibla','azkar','stories','tasbeeh'].forEach(function(x){ $('v-'+x).classList.toggle('hide', x!==v) });
   Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){ b.classList.toggle('on', b.getAttribute('data-v')===v) });
   window.scrollTo(0,0);
   if(v==='qibla'){ if(S.bearing==null && S.coords){ S.bearing=bearingTo(S.coords.lat,S.coords.lng) } paintCompass(); }
@@ -380,7 +425,40 @@ document.addEventListener('click',function(e){
   if(t.id==='azReset'){ store(azKey(),{}); paintAzkar(); return }
   if(t.id==='azM'){ S.azMode='morning'; $('azM').classList.add('on'); $('azE').classList.remove('on'); paintAzkar(); return }
   if(t.id==='azE'){ S.azMode='evening'; $('azE').classList.add('on'); $('azM').classList.remove('on'); paintAzkar(); return }
+  if(t.id==='stP'){ $('stP').classList.add('on'); $('stS').classList.remove('on'); $('pList').classList.remove('hide'); $('sList').classList.add('hide'); window.scrollTo(0,0); return }
+  if(t.id==='stS'){ $('stS').classList.add('on'); $('stP').classList.remove('on'); $('sList').classList.remove('hide'); $('pList').classList.add('hide'); window.scrollTo(0,0); return }
+  if(t.closest&&t.closest('#tsTap')){ tapTasbeeh(); return }
+  if(t.id==='tsReset'){ TSB.c=0; saveTsb(); paintTsb(); return }
+  if(t.id==='tsNext'){ TSB.i=(TSB.i+1)%TS_DHIKR.length; TSB.c=0; saveTsb(); paintTsb(); return }
 });
+
+/* --- tasbeeh --- */
+var TS_DHIKR=[['سبحان الله',33],['الحمد لله',33],['الله أكبر',33],['لا إله إلا الله',100],['أستغفر الله',100],['لا حول ولا قوة إلا بالله',100]];
+var TSB={i:0,c:0,total:0,day:''};
+function tsbDay(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function loadTsb(){
+  try{ var o=JSON.parse(localStorage.getItem('noor.tsb')||'{}');
+    if(o && typeof o.i==='number'){ TSB.i=o.i||0; TSB.c=o.c||0; TSB.total=o.total||0; TSB.day=o.day||''; }
+  }catch(e){}
+  if(TSB.day!==tsbDay()){ TSB.total=0; TSB.c=0; TSB.day=tsbDay(); saveTsb(); }
+}
+function saveTsb(){ try{ TSB.day=tsbDay(); localStorage.setItem('noor.tsb',JSON.stringify(TSB)); }catch(e){} }
+function paintTsb(){
+  var d=TS_DHIKR[TSB.i]||TS_DHIKR[0];
+  $('tsDhikr').textContent=d[0];
+  $('tsCount').textContent=TSB.c;
+  $('tsTarget').textContent='من '+d[1];
+  $('tsMeta').textContent='المجموع اليوم: '+TSB.total+' · الذكر '+(TSB.i+1)+' من '+TS_DHIKR.length;
+}
+function tapTasbeeh(){
+  var d=TS_DHIKR[TSB.i]||TS_DHIKR[0];
+  TSB.c++; TSB.total++;
+  if(navigator.vibrate){ try{ navigator.vibrate(TSB.c>=d[1]?[30,60,30]:12); }catch(e){} }
+  if(TSB.c>d[1]){ TSB.c=1; }
+  saveTsb(); paintTsb();
+  var r=$('tsTap');
+  if(TSB.c===d[1]){ r.classList.remove('tsdone'); void r.offsetWidth; r.classList.add('tsdone'); }
+}
 
 function init(force){
   if(!force && S.coords) return;
@@ -403,6 +481,7 @@ setInterval(function(){
 },1000);
 setInterval(function(){ if(S.view==='prayer' && S.times){ renderList(); } },60000);
 paintAzkar();
+loadTsb(); paintTsb();
 /* --- PWA install --- */
 (function(){
   var box=document.getElementById('inst'), btn=document.getElementById('instGo'), txt=document.getElementById('instTxt'), x=document.getElementById('instX');
