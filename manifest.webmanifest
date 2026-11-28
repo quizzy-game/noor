@@ -4,8 +4,8 @@
  "description": "مواقيت الصلاة، اتجاه القبلة، وأذكار الصباح والمساء — بدون إنترنت بعد أول فتح.",
  "lang": "ar",
  "dir": "rtl",
- "start_url": ".",
- "scope": ".",
+ "start_url": "./",
+ "scope": "./",
  "display": "standalone",
  "background_color": "#f3f9f5",
  "theme_color": "#0e5c3f",
@@ -29,5 +29,10 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "id": "/noor/",
+ "categories": [
+  "lifestyle",
+  "education"
  ]
 }
