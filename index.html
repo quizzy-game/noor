@@ -94,6 +94,18 @@ nav button.on{color:#0e5c3f;font-weight:700}
 .tsrow .btn{flex:1}
 .tsmeta{text-align:center;font-size:12.5px;color:#7c938a;margin-top:12px;line-height:1.9}
 .tsdone{animation:pop .35s ease}
+#locSheet{position:fixed;inset:0;background:rgba(9,32,23,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+#locSheet.hide{display:none}
+.sheetbox{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:82vh;display:flex;flex-direction:column}
+.sheethd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sheethd b{font-size:17px;color:#0e5c3f}
+.sheethd button{border:0;background:#eaf6ef;color:#0e5c3f;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;font-family:inherit}
+.sheetnote{font-size:12.5px;color:#5b7a69;line-height:1.9;margin:4px 0 10px}
+.citylist{overflow:auto;-webkit-overflow-scrolling:touch;margin-top:4px}
+.cty{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;border-bottom:1px solid #eef3f0;background:#fff;font-family:inherit;font-size:15.5px;color:#24382e;padding:13px 6px;text-align:right}
+.cty.on{color:#0e5c3f;font-weight:700}
+.cty b{color:#0e5c3f}
+.cempty{font-size:13px;color:#8aa79a;padding:14px 6px;text-align:center}
 @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
 .sbox{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid #d8e8df;background:#fff;font-family:inherit;font-size:15px;color:#24382e;margin-bottom:12px;outline:none}
 .sbox:focus{border-color:#0e5c3f}
@@ -133,7 +145,7 @@ nav button.on{color:#0e5c3f;font-weight:700}
       <h2 class="sec">مواقيت اليوم</h2>
       <ul class="plist" id="plist"></ul>
     </div>
-    <div class="note hide" id="offlineNote">مفيش إنترنت دلوقتي — بنعرض آخر مواقيت محفوظة على الجهاز.</div>
+    <div class="note hide" id="offlineNote">مش قادر أحسب المواقيت. افتح القائمة فوق واختار مدينتك.</div>
   </section>
 
   <section id="v-qibla" class="hide">
@@ -227,9 +239,21 @@ nav button.on{color:#0e5c3f;font-weight:700}
       <div class="tsmeta" id="tsMeta">—</div>
     </div>
   </section>
-  <div class="foot">نور · يعمل بدون إنترنت بعد أول فتح</div>
+  <div class="foot">نور · المواقيت محسوبة على الموبايل · موقعك مش بيتبعت لأي جهة</div>
 </main>
 
+<div id="locSheet" class="hide">
+  <div class="sheetbox">
+    <div class="sheethd">
+      <b>اختار مدينتك</b>
+      <button id="locClose" aria-label="إغلاق">×</button>
+    </div>
+    <p class="sheetnote" id="gpsNote">المواقيت بتتحسب على الموبايل. لو استخدمت موقعك، الإحداثيات بتفضل على جهازك ومش بتتبعت لأي جهة.</p>
+    <button class="btn" id="useGps">استخدم موقعي دلوقتي</button>
+    <input class="sbox" id="citySearch" type="search" placeholder="ابحث عن مدينة…" autocomplete="off">
+    <div class="citylist" id="cityList"></div>
+  </div>
+</div>
 <nav>
   <button data-v="prayer" class="on"><span class="i">🕌</span>الصلاة</button>
   <button data-v="qibla"><span class="i">🧭</span>القبلة</button>
@@ -260,6 +284,134 @@ function fmtGreg(d){
 }
 function setLoc(txt){$('locTxt').textContent=txt}
 
+/* ===== places ===== */
+var CITIES=[
+  ['القاهرة',30.0444,31.2357,'Africa/Cairo'],
+  ['الجيزة',30.0131,31.2089,'Africa/Cairo'],
+  ['الإسكندرية',31.2001,29.9187,'Africa/Cairo'],
+  ['بورسعيد',31.2653,32.3019,'Africa/Cairo'],
+  ['السويس',29.9668,32.5498,'Africa/Cairo'],
+  ['دمياط',31.4165,31.8133,'Africa/Cairo'],
+  ['المنصورة',31.0409,31.3785,'Africa/Cairo'],
+  ['الزقازيق',30.5877,31.502,'Africa/Cairo'],
+  ['بنها',30.4667,31.1833,'Africa/Cairo'],
+  ['كفر الشيخ',31.1107,30.9388,'Africa/Cairo'],
+  ['طنطا',30.7865,31.0004,'Africa/Cairo'],
+  ['شبين الكوم',30.5503,31.01,'Africa/Cairo'],
+  ['دمنهور',31.0341,30.4682,'Africa/Cairo'],
+  ['الإسماعيلية',30.5965,32.2715,'Africa/Cairo'],
+  ['بني سويف',29.0661,31.0994,'Africa/Cairo'],
+  ['الفيوم',29.3084,30.8428,'Africa/Cairo'],
+  ['المنيا',28.1099,30.7503,'Africa/Cairo'],
+  ['أسيوط',27.1809,31.1837,'Africa/Cairo'],
+  ['سوهاج',26.5591,31.6957,'Africa/Cairo'],
+  ['قنا',26.1551,32.716,'Africa/Cairo'],
+  ['الأقصر',25.6872,32.6396,'Africa/Cairo'],
+  ['أسوان',24.0889,32.8998,'Africa/Cairo'],
+  ['الغردقة',27.2579,33.8116,'Africa/Cairo'],
+  ['مرسى مطروح',31.3543,27.2373,'Africa/Cairo'],
+  ['العريش',31.1316,33.7984,'Africa/Cairo'],
+  ['شرم الشيخ',27.9158,34.33,'Africa/Cairo'],
+  ['الخارجة',25.4514,30.5464,'Africa/Cairo'],
+  ['مكة المكرمة',21.4225,39.8262,'Asia/Riyadh'],
+  ['المدينة المنورة',24.4672,39.6111,'Asia/Riyadh'],
+  ['الرياض',24.7136,46.6753,'Asia/Riyadh'],
+  ['جدة',21.4858,39.1925,'Asia/Riyadh'],
+  ['دبي',25.2048,55.2708,'Asia/Dubai'],
+  ['أبوظبي',24.4539,54.3773,'Asia/Dubai'],
+  ['الدوحة',25.2854,51.531,'Asia/Qatar'],
+  ['الكويت',29.3759,47.9774,'Asia/Kuwait'],
+  ['المنامة',26.2285,50.586,'Asia/Bahrain'],
+  ['مسقط',23.588,58.3829,'Asia/Muscat'],
+  ['عمّان',31.9454,35.9284,'Asia/Amman'],
+  ['بيروت',33.8938,35.5018,'Asia/Beirut'],
+  ['بغداد',33.3152,44.3661,'Asia/Baghdad'],
+  ['الخرطوم',15.5007,32.5599,'Africa/Khartoum'],
+  ['طرابلس',32.8872,13.1913,'Africa/Tripoli'],
+  ['تونس',36.8065,10.1815,'Africa/Tunis'],
+  ['الجزائر',36.7538,3.0588,'Africa/Algiers'],
+  ['الدار البيضاء',33.5731,-7.5898,'Africa/Casablanca'],
+  ['إستانبول',41.0082,28.9784,'Europe/Istanbul'],
+  ['لندن',51.5074,-0.1278,'Europe/London'],
+  ['باريس',48.8566,2.3522,'Europe/Paris'],
+  ['برلين',52.52,13.405,'Europe/Berlin'],
+  ['نيويورك',40.7128,-74.006,'America/New_York']
+];
+var PLACE={label:'القاهرة',lat:30.0444,lng:31.2357,tz:'Africa/Cairo'};
+
+function tzOffset(tzName,date){
+  if(tzName){
+    try{
+      var parts=new Intl.DateTimeFormat('en-US',{timeZone:tzName,timeZoneName:'shortOffset'}).formatToParts(date);
+      for(var i=0;i<parts.length;i++){
+        if(parts[i].type==='timeZoneName'){
+          var v=parts[i].value;
+          var m=/GMT([+-])(\d{1,2})(?::?(\d{2}))?/.exec(v);
+          if(m){ var h=+m[2]+(m[3]?+m[3]/60:0); return m[1]==='-'?-h:h; }
+          if(/GMT/.test(v)) return 0;
+        }
+      }
+    }catch(e){}
+  }
+  return -date.getTimezoneOffset()/60;
+}
+
+/* ===== prayer times, computed on the phone (no network) ===== */
+function ptDeg(x){return x*180/Math.PI}
+function ptRad(x){return x*Math.PI/180}
+function ptSin(x){return Math.sin(ptRad(x))}
+function ptCos(x){return Math.cos(ptRad(x))}
+function ptTan(x){return Math.tan(ptRad(x))}
+function ptAcos(x){return ptDeg(Math.acos(x))}
+function ptAsin(x){return ptDeg(Math.asin(x))}
+function ptAtan2(y,x){return ptDeg(Math.atan2(y,x))}
+function ptJulian(y,m,d){
+  if(m<=2){y-=1;m+=12}
+  var A=Math.floor(y/100), B=2-A+Math.floor(A/4);
+  return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5;
+}
+function ptSun(jd){
+  var d=jd-2451545.0;
+  var g=(357.529+0.98560028*d)%360;
+  var q=(280.459+0.98564736*d)%360;
+  var L=(q+1.915*ptSin(g)+0.020*ptSin(2*g))%360;
+  var e=23.439-0.00000036*d;
+  var RA=ptAtan2(ptCos(e)*ptSin(L),ptCos(L))/15;
+  var eqt=q/15-RA;
+  if(eqt>12)eqt-=24;
+  if(eqt<-12)eqt+=24;
+  return {decl:ptAsin(ptSin(e)*ptSin(L)),eqt:eqt};
+}
+function ptAngle(angle,lat,decl,above){
+  var sgn=above?1:-1;
+  var c=(sgn*ptSin(angle)-ptSin(lat)*ptSin(decl))/(ptCos(lat)*ptCos(decl));
+  if(c>1||c<-1) return null;
+  return ptAcos(c)/15;
+}
+function ptFmt(t){
+  if(t==null) return '--:--';
+  t=(t+24)%24;
+  var h=Math.floor(t), m=Math.round((t-h)*60);
+  if(m===60){m=0;h=(h+1)%24}
+  return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+}
+function calcDay(d,lat,lng,tzName){
+  var tz=tzOffset(tzName,d);
+  var jd=ptJulian(d.getFullYear(),d.getMonth()+1,d.getDate())-lng/(15*24);
+  var sp=ptSun(jd);
+  var dhuhr=12+tz-lng/15-sp.eqt;
+  var asrAngle=ptDeg(Math.atan(1/(1+ptTan(Math.abs(lat-sp.decl)))));
+  var times={
+    Fajr:ptFmt(dhuhr-ptAngle(19.5,lat,sp.decl,false)),
+    Sunrise:ptFmt(dhuhr-ptAngle(0.833,lat,sp.decl,false)),
+    Dhuhr:ptFmt(dhuhr),
+    Asr:ptFmt(dhuhr+ptAngle(asrAngle,lat,sp.decl,true)),
+    Maghrib:ptFmt(dhuhr+ptAngle(0.833,lat,sp.decl,false)),
+    Isha:ptFmt(dhuhr+ptAngle(17.5,lat,sp.decl,false))
+  };
+  return {timings:times,date:key(d)};
+}
+
 function getCoords(){
   return new Promise(function(res){
     if(!navigator.geolocation){res(null);return}
@@ -271,16 +423,9 @@ function getCoords(){
 }
 
 function fetchTimes(d,coords){
-  var k='noor.t.'+key(d)+'.'+coords.lat.toFixed(2)+'.'+coords.lng.toFixed(2);
-  var cached=read(k);
-  var url='https://api.aladhan.com/v1/timings/'+apiDate(d)+'?latitude='+coords.lat.toFixed(4)+'&longitude='+coords.lng.toFixed(4)+'&method=5';
-  var net=fetch(url,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-    if(!j||!j.data||!j.data.timings) throw new Error('bad');
-    store(k,j.data);
-    return j.data;
+  return new Promise(function(res,rej){
+    try{ res(calcDay(d,coords.lat,coords.lng,coords.tz)) }catch(e){ rej(e) }
   });
-  if(cached){ return net.catch(function(){return cached}) }
-  return net;
 }
 
 function parseTime(hhmm,d){
@@ -418,9 +563,14 @@ document.addEventListener('click',function(e){
   if(nav){ setView(nav.getAttribute('data-v')); return }
   var zk=t.closest&&t.closest('.zk');
   if(zk){ bumpAzkar(+zk.getAttribute('data-i')); return }
-  if(t.closest&&t.closest('#locBtn')){ init(true); return }
+  if(t.closest&&t.closest('#locBtn')){ openSheet(); return }
+  if(t.id==='locClose'){ closeSheet(); return }
+  if(t.id==='useGps'){ useGps(); return }
+  if(t.closest&&t.closest('#locSheet') && t.id==='locSheet'){ closeSheet(); return }
+  var cty=t.closest&&t.closest('.cty');
+  if(cty){ pickCity(+cty.getAttribute('data-i')); return }
   if(t.id==='compBtn'){ startCompass(); return }
-  if(t.id==='qRefresh'){ init(true); setView('qibla'); return }
+  if(t.id==='qRefresh'){ openSheet(); return }
   if(t.id==='azReset'){ store(azKey(),{}); paintAzkar(); return }
   if(t.id==='azM'){ S.azMode='morning'; $('azM').classList.add('on'); $('azE').classList.remove('on'); paintAzkar(); return }
   if(t.id==='azE'){ S.azMode='evening'; $('azE').classList.add('on'); $('azM').classList.remove('on'); paintAzkar(); return }
@@ -459,20 +609,51 @@ function tapTasbeeh(){
   if(TSB.c===d[1]){ r.classList.remove('tsdone'); void r.offsetWidth; r.classList.add('tsdone'); }
 }
 
-function init(force){
-  if(!force && S.coords) return;
-  setLoc('جاري تحديد الموقع…');
+function applyPlace(){
+  S.coords={lat:PLACE.lat,lng:PLACE.lng,tz:PLACE.tz};
+  S.bearing=bearingTo(PLACE.lat,PLACE.lng);
+  setLoc(PLACE.label);
+  loadDay().then(function(){ if(S.view==='qibla') paintCompass(); });
+}
+function init(){
+  applyPlace();
+}
+function pickCity(i){
+  var c=CITIES[i]; if(!c) return;
+  PLACE={label:c[0],lat:c[1],lng:c[2],tz:c[3]};
+  store('noor.place',PLACE);
+  closeSheet(); applyPlace();
+}
+function useGps(){
+  $('gpsNote').textContent='بنجيب موقعك…';
   getCoords().then(function(c){
-    var fallback=false;
-    if(!c){ c={lat:30.0444,lng:31.2357}; fallback=true; }
-    S.coords=c;
-    S.bearing=bearingTo(c.lat,c.lng);
-    setLoc(fallback?'القاهرة (موقع افتراضي)':'موقعك الحالي');
-    loadDay().then(function(){ if(S.view==='qibla') paintCompass(); });
+    if(!c){ $('gpsNote').textContent='مقدرتش أجيب موقعك. اختار مدينتك من القائمة.'; return }
+    PLACE={label:'موقعي الحالي',lat:c.lat,lng:c.lng,tz:null};
+    store('noor.place',PLACE);
+    closeSheet(); applyPlace();
   });
 }
+function paintCities(){
+  var q=($('citySearch').value||'').trim();
+  var h='';
+  for(var i=0;i<CITIES.length;i++){
+    if(q && CITIES[i][0].indexOf(q)<0) continue;
+    var on=(CITIES[i][0]===PLACE.label)?' on':'';
+    h+='<button class="cty'+on+'" data-i="'+i+'"><span>'+CITIES[i][0]+'</span>'+(on?'<b>✓</b>':'')+'</button>';
+  }
+  $('cityList').innerHTML=h||'<div class="cempty">مفيش مدينة بالاسم ده</div>';
+}
+function openSheet(){
+  $('locSheet').classList.remove('hide');
+  $('gpsNote').textContent='المواقيت بتتحسب على الموبايل. لو استخدمت موقعك، الإحداثيات بتفضل على جهازك ومش بتتبعت لأي جهة.';
+  paintCities();
+}
+function closeSheet(){ $('locSheet').classList.add('hide') }
 
+var savedPlace=read('noor.place');
+if(savedPlace && typeof savedPlace.lat==='number'){ PLACE=savedPlace; }
 init();
+if(!savedPlace){ setTimeout(openSheet,700); }
 setInterval(function(){
   if(S.view!=='prayer') return;
   var np=nextPrayer();
@@ -502,6 +683,7 @@ loadTsb(); paintTsb();
   }
   window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; show(); });
   window.addEventListener('appinstalled',function(){ save(); hide(); });
+  var cs=document.getElementById('citySearch'); if(cs){ cs.addEventListener('input',paintCities); }
   if(btn) btn.addEventListener('click',function(){
     if(deferred && deferred.prompt){
       deferred.prompt();
